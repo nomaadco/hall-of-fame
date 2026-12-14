@@ -52,13 +52,18 @@ jobs:
       - name: Pull current season from Sleeper
         working-directory: build
         run: python pull_sleeper.py
+      - name: Update this season's player points and transactions
+        working-directory: build
+        # If this step fails, the scores and standings still update.
+        continue-on-error: true
+        run: python update_players.py
       - name: Rebuild the page
         working-directory: build
         run: python build_hof.py --merge sleeper_current.json
       - name: Commit if anything changed
         id: commit
         run: |
-          git add index.html build/sleeper.json build/hof_data.json
+          git add index.html build/sleeper.json build/hof_data.json build/extra_data.json
           if git diff --cached --quiet; then
             echo "No new results this week."
             echo "changed=false" >> "$GITHUB_OUTPUT"
