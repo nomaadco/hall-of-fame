@@ -12,8 +12,9 @@ file is a record of it. DNS at the registrar: four `A` records for `@` (185.199.
 
 ## Weekly updates
 
-`.github/workflows/weekly-update.yml` runs every Wednesday at 15:00 UTC. It pulls the
-current season from the Sleeper API (`build/pull_sleeper.py`), rebuilds `index.html`
+`.github/workflows/weekly-update.yml` runs every Tuesday at noon Eastern. It pulls the
+current season from the Sleeper API (`build/pull_sleeper.py`), refreshes that season's player
+points, transactions and draft points in `build/extra_data.json` (`build/update_players.py`), rebuilds `index.html`
 (`build/build_hof.py`), and commits only when something changed. GitHub Pages then
 republishes the site (see below). To run it right away: **Actions → Weekly Sleeper update → Run workflow**.
 
