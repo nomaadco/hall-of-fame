@@ -44,7 +44,11 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
+      # The newest main, not the commit that queued this run: a run that waited behind another
+      # (concurrency above) would otherwise start from an older copy and its push would be rejected.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
